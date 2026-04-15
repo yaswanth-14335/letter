@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-image:url("https://i.pinimg.com/736x/bc/03/9e/bc039e0bc38caed2ef4e4b03835362a3.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+/* Dark overlay */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:0;
+}
+
+/* Rain container */
+.rain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Rain drops */
+.drop {
+    position: absolute;
+    bottom: 100%;
+    width: 2px;
+    height: 15px;
+    background: rgba(255,255,255,0.6);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Glass card */
+.container{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    width:90%;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    animation:fadeIn 1.5s ease;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+p{
+    margin:15px 0;
+    line-height:1.6;
+    font-size:18px;
+    animation:slideUp 1s ease;
+}
+
+/* Button */
+.button{
+    text-align:center;
+    margin-top:20px;
+}
+
+.button a{
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg, #ff4b2b, #ff416c);
+    padding:10px 25px;
+    border-radius:30px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.button a:hover{
+    transform:scale(1.1);
+}
+
+/* Footer */
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:18px;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    h1{font-size:24px;}
+    p{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Rain -->
+<div class="rain"></div>
+
+<!-- Content -->
+<div class="container">
+    <h1><i>For You 💖</i></h1>
+
+    <p><i>I don’t know how to put all my feelings into words, but every time I think of you, my heart feels full. There is something magical about you — something I feel deeply every moment.</i></p>
+
+    <p><i>You bring light into a room without even trying. Your smile makes everything feel calm and bright. Your presence stays in my thoughts longer than anything else.</i></p>
+
+    <p><i>It’s not just how you look, but who you are — your kindness, your strength, and your gentle nature. You inspire me in ways I never expected.</i></p>
+
+    <p><i>Talking to you makes everything else fade away. Seeing you makes any day better. Those small moments matter more than anything.</i></p>
+
+    <p><i>I admire you, respect you, and truly care about you. I may not be perfect, but what I feel is honest.</i></p>
+
+    <div class="footer">
+        You are truly special to me ❤️
+    </div>
+
+    <div class="button">
+        <a href="from.html">From</a>
+    </div>
+</div>
+
+<!-- Rain Script -->
+<script>
+function createRain() {
+    const rain = document.querySelector('.rain');
+
+    for (let i = 0; i < 150; i++) {
+        let drop = document.createElement('div');
+        drop.classList.add('drop');
+
+        drop.style.left = Math.random() * 100 + 'vw';
+        drop.style.animationDuration = (0.5 + Math.random()) + 's';
+        drop.style.opacity = Math.random();
+
+        rain.appendChild(drop);
+    }
+}
+
+createRain();
+</script>
+
+</body>
+</html>
